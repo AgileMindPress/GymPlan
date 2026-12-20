@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GymPlan">
+<meta name="theme-color" content="#2F5597">
+<title>GymPlan</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAMFBMVEUvVZf/////8sweOm7u8vnZ4fIejk7iyXgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAf3wAAACaklEQVR42u2az4rCMBDGK/sCFnbrvR72KvoEQvDuwdwLNff1sq+/bfo/TdpMMoO4zgcFifjjMzbzTWKThMVisVgsFovFegl9nEJFR15jx5BX2FHk0wFs+pibI/kebNv+gdwkHfMcbNsK3tvQxxyG/rDORm5D5/Y5eQb6FI0+gNE2Mfrl0IR3yMuhQTUEiIZUPjDav16D0Rg5w2hDabS2jP7/6N3vXPqNW6v6tWhlji+idw9LotTsrw5xTdPPDn2ejq+gbWH1PTJX2xNisD0eX0Y/rEH4w+j3QMs7EVopReJaKkWDVo3uBGhJh755o+E1RHqj4ZWvRV8J6rXsbxD0lNGuSQIso0MrVRChK9P6ioldR9QqVQpRX+Gx64jaynA1din1eOCScdRobVqIsvk6YQvdjm5M9zOFiW5NE6DlyDQuuiIXROh6qdCgZb1SaNBVKSVCV6ZvROi6/tOgZVP/KdBtHvqjPWtI29XA0F6VT7YhbkQwRr0eTE/H41MmU0XaBQvyvjFTzfUWaJ/uqZlrkt2u7mpKkt2uvvdItkm9aXR0NspaZPQ0xTHRRopjoo0UR0RLI8UR0ZVpIvSsQcBDzxoENPS8QUBDzxsEf/RyDbE0CAD0YuVrd7Vh53yL9brf1QadTnptapGPa3UlLUjQPqbD0M7WIz52mxC3/XTe3ZPr5hvQZ/exS9iSGdDCfVgUttD71gMfnbpSHAF96VoPfLTogxwf7ah2jGY0Fhp6Yoa+2wVXvk3I6eRkPFlER+kZ6Oh/YLcJme3kKeiEbD5ibS8/PLkhI8dMyXb1QdUNkWcWi8VisVgsFguiP3N7gqUo8alTAAAAAElFTkSuQmCC">
+<style>
+:root{--b:#4472C4;--bd:#2F5597;--bw:#8EA9DB;--bs:#B4C6E7;--bl:#D9E1F2;--y:#FFF2CC;--yb:#E2C978;--lk:#0044CC;--br:#B7B7B7;--g:#1E8E4E;--gb:#F4FBF6;--am:#C97A00;--rd:#C93B3B;--bg:#F2F2F7;--c:#fff;--tx:#111827;--mu:#6B7280;--sp:rgba(60,60,67,.14);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--tx);overflow:hidden;font-size:14px}
+button,input,select,textarea{font:inherit}
+.app{display:flex;flex-direction:column;height:100dvh}
+.top{background:var(--bd);color:#fff;padding:calc(var(--st) + 10px) 14px 10px;display:flex;align-items:center;gap:8px;z-index:20}
+.tt{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts{font-size:11px;opacity:.8}
+.ib,.pb{background:rgba(255,255,255,.18);border:0;color:#fff;cursor:pointer;font-weight:600}
+.ib{width:34px;height:34px;border-radius:50%;font-size:18px;flex-shrink:0}
+.pb{padding:6px 12px;border-radius:99px;font-size:13px;white-space:nowrap}
+.main{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(var(--sb) + 74px)}
+.pad{padding:12px}
+.seg{display:flex;background:#E5E5EA;padding:2px;border-radius:9px;gap:2px}
+.seg button{flex:1;border:0;background:0;padding:6px 4px;border-radius:7px;font-size:12px;font-weight:600;color:#374151;cursor:pointer}
+.seg button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sub{background:#fff;border-bottom:1px solid var(--sp);padding:8px 12px;position:sticky;top:0;z-index:10}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.ch{border:0;background:#EFEFF4;color:#1F2937;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;flex-shrink:0}
+.ch.on{background:var(--b);color:#fff}.ch.wo{background:var(--bw);color:#fff}.ch.ol{background:#fff;border:1px solid var(--sp);color:var(--bd)}
+.xs{overflow:auto;-webkit-overflow-scrolling:touch;padding:8px 8px calc(var(--sb) + 96px)}
+.xw{display:inline-block;min-width:100%}
+.xt{background:var(--bd);color:#fff;font-weight:700;font-size:1.2em;padding:8px 10px;margin-bottom:10px;border-radius:4px 4px 0 0;display:flex;justify-content:space-between;align-items:center}
+.db{margin-bottom:14px;border:1.5px solid var(--b);background:#fff;border-radius:3px;overflow:hidden}
+.dh{background:var(--b);color:#fff;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:1.08em;gap:8px}
+.dh small{font-weight:400;font-size:.85em;opacity:.9}
+.da{border:0;background:rgba(255,255,255,.22);color:#fff;font-size:.85em;font-weight:700;padding:4px 9px;border-radius:99px;cursor:pointer}
+table.et{border-collapse:collapse;table-layout:fixed}
+table.et th,table.et td{border:1px solid var(--br);padding:4px 5px;font-size:1em;vertical-align:middle;word-wrap:break-word}
+tr.wr th{background:var(--bw);color:#fff;font-weight:700;text-align:center;border-color:rgba(255,255,255,.55)}
+tr.sr th{background:var(--bs);color:#000;font-weight:700;font-size:.9em;text-align:center;white-space:nowrap}
+td.ex{background:var(--y);color:#000;font-weight:500;cursor:pointer;line-height:1.25}
+td.ex .ei{display:flex;align-items:center;justify-content:space-between;gap:4px}
+td.ex.hl .en{color:var(--lk);text-decoration:underline}
+.li{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:rgba(0,68,204,.12);color:var(--lk);text-decoration:none;font-size:11px;flex-shrink:0}
+td.dt{background:#fff;text-align:center;cursor:pointer;color:#111}
+td.dt.ok{background:var(--gb)}td.dt.st{font-weight:600}td.dt.wa{background:#FFF8E1}
+.dn{background:rgba(217,225,242,.55);color:#374151;font-size:.92em;padding:5px 10px;border-top:1px solid var(--br)}
+.lg{padding:6px 4px 14px;font-size:11.5px;color:var(--mu);display:flex;flex-direction:column;gap:4px}
+.sw{display:inline-block;width:13px;height:13px;background:var(--y);border:1px solid var(--yb);border-radius:3px;vertical-align:middle;margin-right:5px}
+.card,.dc,.cb{background:var(--c);border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid var(--sp)}
+.dc.ok{border-color:rgba(30,142,78,.45)}
+.dtp{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.ck{width:26px;height:26px;border-radius:50%;border:2px solid #C7C7CC;background:#fff;color:#fff;font-size:14px;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.ck.ok{background:var(--g);border-color:var(--g)}
+.eb{background:var(--y);border:1px solid var(--yb);color:#111;font-weight:700;font-size:13px;padding:4px 8px;border-radius:7px;flex:1;min-width:0}
+.lp{display:inline-flex;align-items:center;gap:4px;background:rgba(0,68,204,.1);color:var(--lk);padding:5px 8px;border-radius:99px;font-size:11px;font-weight:700;text-decoration:none;flex-shrink:0}
+.ms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;cursor:pointer}
+.mb{background:#F4F5F8;border-radius:8px;padding:6px 4px;text-align:center;min-width:0}
+.mb small{display:block;font-size:10px;color:var(--mu)}.mb b{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.cf{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--mu)}
+.pp{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px}.pp.p{background:rgba(30,142,78,.14);color:var(--g)}.pp.n{background:rgba(201,59,59,.14);color:var(--rd)}
+.tp{border:0;background:var(--bl);color:var(--bd);font-size:11px;font-weight:700;padding:5px 9px;border-radius:99px;cursor:pointer}
+.cn{margin-top:6px;font-size:11px;color:var(--mu);background:#F9FAFB;padding:5px 8px;border-radius:6px}
+.ba{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(30,142,78,.15);color:var(--g);margin-left:6px}
+.pt{height:6px;background:#E5E7EB;border-radius:99px;overflow:hidden;margin:8px 0 5px}.pf{height:100%;background:var(--b)}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.bp{background:var(--b);color:#fff}.bf{background:var(--bl);color:var(--bd)}.bg{background:#EFEFF4;color:#1F2937}.br{background:rgba(201,59,59,.12);color:var(--rd)}
+.bsm{padding:6px 10px;font-size:12px;border-radius:8px}.bbl{width:100%}
+.kg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.kp{background:#fff;border-radius:12px;padding:10px 6px;text-align:center;border:1px solid var(--sp)}.kp small{font-size:11px;color:var(--mu);display:block}.kp b{font-size:15px}
+.tip{background:rgba(255,242,204,.72);border:1px solid var(--yb);border-radius:12px;padding:10px 12px;font-size:12.5px;display:flex;gap:8px;margin-bottom:10px}
+.cb h3{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between}
+.ttip{font-size:11.5px;color:var(--bd);background:var(--bl);padding:5px 8px;border-radius:8px;margin-top:6px}
+.tabs{position:fixed;bottom:0;left:0;right:0;height:calc(58px + var(--sb));padding-bottom:var(--sb);background:rgba(255,255,255,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--sp);display:grid;grid-template-columns:repeat(5,1fr);z-index:30}
+.tabs button{border:0;background:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:600;color:#8E8E93;cursor:pointer}
+.tabs button span:first-child{font-size:19px}.tabs button.on{color:var(--b)}
+.tb{position:fixed;left:10px;right:10px;bottom:calc(66px + var(--sb));background:rgba(47,85,151,.96);color:#fff;border-radius:15px;padding:10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.28);z-index:35;display:none}
+.tb.show{display:block}.tpr{height:4px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;margin-bottom:7px}.tpr>div{height:100%;background:var(--y);width:0}.tpr.done>div{background:#4ADE80}
+.trw{display:flex;align-items:center;gap:8px}.trm{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.tbtn{border:0;background:rgba(255,255,255,.18);color:#fff;font-size:12px;font-weight:700;padding:5px 8px;border-radius:8px;cursor:pointer}
+.mbd{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:50;display:none;align-items:flex-end;justify-content:center}.mbd.open{display:flex}
+.sh{background:var(--bg);width:100%;max-width:640px;max-height:92dvh;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.shh{background:#fff;padding:12px 16px;border-bottom:1px solid var(--sp);display:flex;align-items:center;justify-content:space-between}.shh h2{margin:0;font-size:16px}
+.sl{border:0;background:0;font-size:15px;font-weight:600;color:var(--b);cursor:pointer}.sl.c{color:var(--mu);font-weight:500}
+.shb{padding:12px 14px calc(var(--sb) + 20px);overflow-y:auto}
+.fs{background:#fff;border-radius:12px;padding:12px;margin-bottom:11px;border:1px solid var(--sp)}.fst{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;margin:0 0 8px}
+.fl{margin-bottom:9px}.fl:last-child{margin-bottom:0}.fl label{display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:3px}
+.fl input[type=text],.fl input[type=url],.fl input[type=number],.fl select,.fl textarea,input.in{width:100%;padding:8px 10px;border:1px solid #D1D5DB;border-radius:9px;background:#F9FAFB;font-size:14px;color:#111}
+.qr{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.qr button{border:1px solid #D1D5DB;background:#fff;color:var(--bd);padding:4px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0;font-size:13px}.tg input{width:20px;height:20px;accent-color:var(--b)}
+.hi{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--sp);gap:8px}.hi:last-child{border:0}
+.tst{position:fixed;top:calc(var(--st) + 60px);left:50%;transform:translateX(-50%);background:rgba(17,24,39,.92);color:#fff;padding:8px 16px;border-radius:99px;font-size:12.5px;font-weight:600;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s}
+.tst.show{opacity:1}.rf{display:flex;gap:8px;align-items:center}.mu{color:var(--mu)}.sm{font-size:12px}.wt{color:var(--am);font-size:11.5px;margin-top:4px}.hd{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div style="min-width:0;flex:1"><div class="tt" id="tT">GymPlan</div><div class="ts" id="tS"></div></div><div class="rf" id="tA"></div></header>
+<main class="main" id="mc"></main>
+<div class="tb" id="tB"><div class="tpr" id="tPW"><div id="tPB"></div></div><div class="trw"><div style="flex:1;min-width:0"><div style="font-size:11px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="tL">Przerwa</div><div class="trm" id="tTm">1:30</div></div><button class="tbtn" onclick="Tm.adj(-15)">-15s</button><button class="tbtn" onclick="Tm.adj(15)">+15s</button><button class="tbtn" id="tPs" onclick="Tm.tog()">⏸</button><button class="tbtn" onclick="Tm.off()">✕</button></div></div>
+<nav class="tabs" id="nav">
+<button data-t="w" class="on"><span>📊</span><span>Trening</span></button>
+<button data-t="p"><span>📋</span><span>Plany</span></button>
+<button data-t="s"><span>📈</span><span>Statystyki</span></button>
+<button data-t="l"><span>🔗</span><span>Ćwiczenia</span></button>
+<button data-t="o"><span>⚙️</span><span>Opcje</span></button>
+</nav>
+</div>
+<div class="mbd" id="mbd"><div class="sh" id="msh"></div></div>
+<div class="tst" id="tst"></div>
+<input type="file" id="ji" accept=".json,application/json" class="hd">
+<script>
+const SEED_PLAN={"name":"Plan listopad 26 Gym","weekCount":4,"notes":"Zaimportowany z arkusza Plan listopad 26 Gym.xlsx. Żółte pola = nazwa ćwiczenia (osobno dla każdego tygodnia).","days":[{"dayNumber":1,"title":"DZIEŃ 1","subtitle":"Klatka, triceps, biceps, brzuch","notes":"","rows":[{"defaultName":"Bench press","defaultLinkURL":"","weeks":[["Bench press","3","3, 3, 3","70","",""],["Bench press","3","3, 3, 2","70","",""],["Bench press","3","2,2,3","70","",""],["Bench press","3","3, 3, 3","70","",""]]},{"defaultName":"Dipy","defaultLinkURL":"","weeks":[["Dipy","3","14,12, 11","","",""],["Dipy","3","13","","",""],["Dipy","3","12, 10, ","","",""],["Dipy","3","14,12, 11","","",""]]},{"defaultName":"Triceps Tate Press ławka skos","defaultLinkURL":"","weeks":[["Triceps Tate Press ławka skos","3","10,15,","10,10,12","",""],["Triceps Tate Press ławka skos","3","10","12","",""],["Triceps Tate Press ławka","3","10","12","",""],["Triceps Tate Press ławka","3","10,15,","10,10,12","",""]]},{"defaultName":"Biceps Spider curl","defaultLinkURL":"","weeks":[["Biceps Spider curl","3","12","15","",""],["Biceps Spider curl","3","12","15","",""],["Biceps Spider curl","3","12","20","",""],["Biceps Spider curl","3","12","15","",""]]},{"defaultName":"Wznosy nóg na drążku","defaultLinkURL":"","weeks":[["Wznosy nóg na drążku","3","","","",""],["Wznosy nóg na drążku","3","","","",""],["Wznosy nóg na drążku","3","","","",""],["Wznosy nóg na drążku","3","","","",""]]}]},{"dayNumber":2,"title":"DZIEŃ 2","subtitle":"Klatka, plecy, pośladki, RDL","notes":"","rows":[{"defaultName":"Chest press maszyna","defaultLinkURL":"","weeks":[["Chest press maszyna","3","8,7,7","65","",""],["Chest press maszyna","3","10, 11, 10","55","",""],["Chest press maszyna","3","10, 10, 8","55","",""],["Chest press maszyna","3","10","60","65","W arkuszu w kol. Przerwa było: 65"]]},{"defaultName":"Seated dip","defaultLinkURL":"","weeks":[["Seated dip","3","20","Po 50","Masz z talerzami",""],["Seated dip","3","20","po 50","",""],["Seated dip","3","20","Po 50","",""],["Seated dip","3","20","Po 50","",""]]},{"defaultName":"Lats","defaultLinkURL":"https://www.facebook.com/share/r/19PKqbusmb/?mibextid=wwXIfr","weeks":[["Lats","3","10, 15, 15","20, 25","",""],["Lats","3","15","25","",""],["Lats","3","15","25","",""],["Lats","3","15","25","",""]]},{"defaultName":"Rear kick maszyna","defaultLinkURL":"","weeks":[["Rear kick maszyna","3","15","70","",""],["Rear kick maszyna","3","15","70","",""],["Rear kick maszyna","3","15","60","",""],["Rear kick maszyna","3","15","60","65","W arkuszu w kol. Przerwa było: 65"]]},{"defaultName":"RDL","defaultLinkURL":"","weeks":[["RDL","3","12","22","",""],["RDL","3","15","15, 17,5, 17,5","",""],["RDL","3","15","17.5","",""],["RDL","3","12","22","",""]]},{"defaultName":"Ćwiczenie bez nazwy (wiersz 20)","defaultLinkURL":"","weeks":[["Ćwiczenie bez nazwy (wiersz 20)","3","15","20","","Uzupełnij nazwę ćwiczenia z wiersza 20 arkusza."],["Ćwiczenie bez nazwy (wiersz 20)","3","17, 15, 1","20","","Sprawdź 3. serię (w arkuszu wpisano 1)."],["Ćwiczenie bez nazwy (wiersz 20)","3","15","20","",""],["Ćwiczenie bez nazwy (wiersz 20)","3","15","20, 22,5","25x10",""]]}]},{"dayNumber":3,"title":"DZIEŃ 3","subtitle":"Barki, klatka, biceps","notes":"Notatka z T4 (wiersz 30): Leg press 80x10","rows":[{"defaultName":"Shoulder Press maszyna","defaultLinkURL":"","weeks":[["Shoulder Press maszyna","3","8, 10, ","30","",""],["Shoulder Press maszyna","3","8, 10, ","30","",""],["Shoulder Press maszyna","3","","Po 25 (GP)","",""],["Shoulder Press maszyna","3","8, 10, ","30 FF i GP","",""]]},{"defaultName":"Inner chest","defaultLinkURL":"","weeks":[["Inner chest","3","12","20","",""],["Inner chest","3","12","20","",""],["Inner chest","3","","20","",""],["Inner chest","3","12","20","",""]]},{"defaultName":"Upper chest","defaultLinkURL":"https://www.facebook.com/share/r/1DyX1KKEAX/?mibextid=wwXIfr","weeks":[["Upper chest","3","10,10,10","10,14,16","",""],["Upper chest","3","10,10,10","15","",""],["Upper chest","3","12","17.5","",""],["Upper chest","3","10,10,10","20","",""]]},{"defaultName":"Lateral & Front Delts","defaultLinkURL":"https://www.facebook.com/share/r/19krtyMGWD/?mibextid=wwXIfr","weeks":[["Lateral & Front Delts","3","12","10","",""],["Lateral & Front Delts","3","12","10","",""],["Lateral & Front Delts","3","10","12.5","",""],["Lateral & Front Delts","3","12","12","",""]]},{"defaultName":"Biceps long head","defaultLinkURL":"https://www.facebook.com/share/r/1BxvDYNvzY/?mibextid=wwXIfr","weeks":[["Biceps long head","3","10","12","",""],["Biceps long head","3","11","12","",""],["Biceps long head","3","10","12","",""],["Biceps long head","3","10","12","",""]]}]},{"dayNumber":4,"title":"DZIEŃ 4","subtitle":"Klatka skos, plecy, wyciskanie, triceps","notes":"","rows":[{"defaultName":"Chest incline press maszyna","defaultLinkURL":"https://youtu.be/VesHgJR14E8?is=gFgBUiCSZ0e8lr2C","weeks":[["Chest incline press maszyna","3","10","30","",""],["Chest incline press maszyna","3","10,12,12","30","",""],["Chest incline press maszyna","3","12,6,8","Po 25,30","",""],["Chest incline press maszyna","3","12","25","",""]]},{"defaultName":"Vertical Traction","defaultLinkURL":"","weeks":[["Vertical Traction","3","10","65","",""],["Vertical Traction","3","10","65","",""],["Vertical Traction","3","12.1","60.65","","W Excelu zapisano 12.1 i 60.65 (prawdopodobnie 12,10 i 60,65)."],["Vertical Traction","3","10","15","","Zweryfikuj ciężar (spadek z 65 na 15)."]]},{"defaultName":"Press Machine","defaultLinkURL":"","weeks":[["Press Machine","3","15","90, 100, 100","",""],["Press Machine","3","10","90","",""],["Press Machine","3","10","90, 100,100","",""],["Press Machine","3","15","7.5","","Zweryfikuj ciężar (spadek z 90-100 na 7.5)."]]},{"defaultName":"DB Row","defaultLinkURL":"","weeks":[["DB Row","3","12","26","",""],["DB Row","3","12","45","",""],["DB Row","3","","","",""],["DB Row","3","12","25","",""]]},{"defaultName":"Triceps Scull Crusher","defaultLinkURL":"","weeks":[["Triceps Scull Crusher","3","12","20","",""],["Triceps Scull Crusher","","","","",""],["Triceps Scull Crusher","","","","",""],["Triceps Scull Crusher","","","","",""]]}]}]};
+const SEED_LIB=[["Bench press","Klatka","",false],["Dipy","Triceps","",true],["Triceps Tate Press ławka skos","Triceps","",false],["Biceps Spider curl","Biceps","",false],["Wznosy nóg na drążku","Brzuch","",true],["Chest press maszyna","Klatka","",false],["Seated dip","Triceps","",false],["Lats","Plecy","https://www.facebook.com/share/r/19PKqbusmb/?mibextid=wwXIfr",false],["Rear kick maszyna","Nogi","",false],["RDL","Nogi","",false],["Shoulder Press maszyna","Barki","",false],["Inner chest","Klatka","",false],["Upper chest","Klatka","https://www.facebook.com/share/r/1DyX1KKEAX/?mibextid=wwXIfr",false],["Lateral & Front Delts","Barki","https://www.facebook.com/share/r/19krtyMGWD/?mibextid=wwXIfr",false],["Biceps long head","Biceps","https://www.facebook.com/share/r/1BxvDYNvzY/?mibextid=wwXIfr",false],["Chest incline press maszyna","Klatka","

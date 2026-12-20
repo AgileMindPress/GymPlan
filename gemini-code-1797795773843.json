@@ -1,0 +1,12 @@
+{
+  "name": "GymPlan — Plan treningowy",
+  "short_name": "GymPlan",
+  "description": "Plan treningowy w układzie Excel ze statystykami, progresem i linkami.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#2F5597",
+  "theme_color": "#2F5597",
+  "lang": "pl"
+}
